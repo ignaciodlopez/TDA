@@ -57,6 +57,10 @@ export default function ChannelsExplorer({ rows, initialSort }: Props) {
     () => Array.from(new Set(rows.map((r) => r.province))).sort((a, b) => a.localeCompare(b, 'es')),
     [rows],
   );
+  const statuses = useMemo(
+    () => (['active', 'inactive', 'planned', 'unknown'] as const).filter((s) => rows.some((r) => r.status === s)),
+    [rows],
+  );
 
   const filtered = useMemo(() => {
     const q = normalize(search.trim());
@@ -225,19 +229,21 @@ export default function ChannelsExplorer({ rows, initialSort }: Props) {
             ))}
           </select>
 
-          <select
-            aria-label="Filtrar por estado"
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
-            className="border-border bg-bg-primary text-text-primary hover:border-brand-500 focus-visible:outline-brand-500 rounded-md border px-2.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-          >
-            <option value="">Todos los estados</option>
-            {(['active', 'inactive', 'planned', 'unknown'] as const).map((s) => (
-              <option key={s} value={s}>
-                {STATION_STATUS_LABEL[s]}
-              </option>
-            ))}
-          </select>
+          {statuses.length > 1 && (
+            <select
+              aria-label="Filtrar por estado"
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+              className="border-border bg-bg-primary text-text-primary hover:border-brand-500 focus-visible:outline-brand-500 rounded-md border px-2.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              <option value="">Todos los estados</option>
+              {statuses.map((s) => (
+                <option key={s} value={s}>
+                  {STATION_STATUS_LABEL[s]}
+                </option>
+              ))}
+            </select>
+          )}
 
           {hasActiveFilters && (
             <button

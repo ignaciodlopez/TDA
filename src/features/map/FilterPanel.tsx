@@ -17,6 +17,13 @@ export default function FilterPanel({ stations, filters, onChange }: Props) {
     () => Array.from(new Set(stations.map((s) => s.location.province))).sort(),
     [stations],
   );
+  const statuses = useMemo(
+    () =>
+      (Object.keys(STATION_STATUS_LABEL) as Array<keyof typeof STATION_STATUS_LABEL>).filter((s) =>
+        stations.some((st) => st.status === s),
+      ),
+    [stations],
+  );
   const polarizations = useMemo(
     () =>
       Array.from(
@@ -77,19 +84,21 @@ export default function FilterPanel({ stations, filters, onChange }: Props) {
           ))}
         </select>
 
-        <select
-          aria-label="Filtrar por estado"
-          value={filters.status ?? ''}
-          onChange={(e) => set('status', (e.target.value || null) as MapFilters['status'])}
-          className={selectClass}
-        >
-          <option value="">Estado</option>
-          {(Object.keys(STATION_STATUS_LABEL) as Array<keyof typeof STATION_STATUS_LABEL>).map((status) => (
-            <option key={status} value={status}>
-              {STATION_STATUS_LABEL[status]}
-            </option>
-          ))}
-        </select>
+        {statuses.length > 1 && (
+          <select
+            aria-label="Filtrar por estado"
+            value={filters.status ?? ''}
+            onChange={(e) => set('status', (e.target.value || null) as MapFilters['status'])}
+            className={selectClass}
+          >
+            <option value="">Estado</option>
+            {statuses.map((status) => (
+              <option key={status} value={status}>
+                {STATION_STATUS_LABEL[status]}
+              </option>
+            ))}
+          </select>
+        )}
 
         {polarizations.length > 0 && (
           <select

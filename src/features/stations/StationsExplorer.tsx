@@ -48,6 +48,12 @@ export default function StationsExplorer({ stations, operatorNames }: Props) {
     [stations],
   );
 
+  // El filtro de estado solo ofrece los estados que existen en los datos (y se oculta si hay uno solo).
+  const statuses = useMemo(
+    () => (Object.keys(STATION_STATUS_LABEL) as StationStatus[]).filter((s) => stations.some((st) => st.status === s)),
+    [stations],
+  );
+
   const filtered = useMemo(() => {
     const q = normalize(search.trim());
     return stations.filter((station) => {
@@ -131,19 +137,21 @@ export default function StationsExplorer({ stations, operatorNames }: Props) {
           ))}
         </select>
 
-        <select
-          aria-label="Filtrar por estado"
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
-          className="border-border bg-bg-primary text-text-primary hover:border-brand-500 focus-visible:outline-brand-500 rounded-md border px-2.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-        >
-          <option value="">Todos los estados</option>
-          {(Object.keys(STATION_STATUS_LABEL) as StationStatus[]).map((s) => (
-            <option key={s} value={s}>
-              {STATION_STATUS_LABEL[s]}
-            </option>
-          ))}
-        </select>
+        {statuses.length > 1 && (
+          <select
+            aria-label="Filtrar por estado"
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            className="border-border bg-bg-primary text-text-primary hover:border-brand-500 focus-visible:outline-brand-500 rounded-md border px-2.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <option value="">Todos los estados</option>
+            {statuses.map((s) => (
+              <option key={s} value={s}>
+                {STATION_STATUS_LABEL[s]}
+              </option>
+            ))}
+          </select>
+        )}
 
         {hasActiveFilters && (
           <button
@@ -164,7 +172,42 @@ export default function StationsExplorer({ stations, operatorNames }: Props) {
         </span>
       </div>
 
-      <div className="border-border overflow-x-auto rounded-lg border">
+      <ul className="flex flex-col gap-3 sm:hidden">
+        {paginated.map((station) => (
+          <li key={station.slug} className="border-border bg-bg-primary rounded-lg border p-4">
+            <div className="flex items-start justify-between gap-3">
+              <a
+                href={`/estaciones/${station.slug}`}
+                className="text-text-primary hover:text-link font-medium hover:underline"
+              >
+                {station.name}
+              </a>
+              <span className="text-text-secondary shrink-0 text-xs">
+                {station.signals.length} {station.signals.length === 1 ? 'señal' : 'señales'}
+              </span>
+            </div>
+            <p className="text-text-secondary mt-1 text-sm">
+              {station.location.city}, {station.location.province}
+            </p>
+            <p className="text-text-secondary text-sm">
+              {operatorNames[station.operator] ?? station.operator}
+            </p>
+            <span
+              className={`mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${STATION_STATUS_BADGE_CLASSES[station.status]}`}
+            >
+              <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATION_STATUS_DOT_CLASSES[station.status]}`} />
+              {STATION_STATUS_LABEL[station.status]}
+            </span>
+          </li>
+        ))}
+        {sorted.length === 0 && (
+          <li className="text-text-secondary py-6 text-center text-sm">
+            No hay estaciones que coincidan con los filtros elegidos.
+          </li>
+        )}
+      </ul>
+
+      <div className="border-border hidden overflow-x-auto rounded-lg border sm:block">
         <table className="w-full min-w-[820px] text-sm">
           <thead className="bg-bg-secondary text-text-secondary text-left text-xs font-medium tracking-wide uppercase">
             <tr>
