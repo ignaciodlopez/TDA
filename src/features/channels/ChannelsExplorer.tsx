@@ -232,7 +232,7 @@ export default function ChannelsExplorer({ rows, initialSort }: Props) {
             className="border-border bg-bg-primary text-text-primary hover:border-brand-500 focus-visible:outline-brand-500 rounded-md border px-2.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <option value="">Todos los estados</option>
-            {(['active', 'inactive', 'planned'] as const).map((s) => (
+            {(['active', 'inactive', 'planned', 'unknown'] as const).map((s) => (
               <option key={s} value={s}>
                 {STATION_STATUS_LABEL[s]}
               </option>
@@ -342,10 +342,10 @@ export default function ChannelsExplorer({ rows, initialSort }: Props) {
                   <td className="text-text-secondary px-4 py-3">{NETWORK_LABEL[row.network]}</td>
                   <td className="px-4 py-3">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${STATION_STATUS_BADGE_CLASSES[row.status]}`}
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${STATION_STATUS_BADGE_CLASSES[row.status]}`}
                     >
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${STATION_STATUS_DOT_CLASSES[row.status]}`}
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATION_STATUS_DOT_CLASSES[row.status]}`}
                       />
                       {STATION_STATUS_LABEL[row.status]}
                     </span>

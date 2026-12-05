@@ -10,6 +10,7 @@ export const STATION_STATUS_LABEL: Record<StationStatus, string> = {
   incomplete: 'Información incompleta',
   inactive: 'Fuera de servicio',
   planned: 'Planificada',
+  unknown: 'Estado sin confirmar',
 };
 
 export const STATION_STATUS_BADGE_CLASSES: Record<StationStatus, string> = {
@@ -17,6 +18,7 @@ export const STATION_STATUS_BADGE_CLASSES: Record<StationStatus, string> = {
   incomplete: 'bg-status-warn-bg text-status-warn-text',
   inactive: 'bg-status-bad-bg text-status-bad-text',
   planned: 'bg-surface text-text-secondary',
+  unknown: 'bg-surface text-text-secondary',
 };
 
 export const STATION_STATUS_DOT_CLASSES: Record<StationStatus, string> = {
@@ -24,6 +26,7 @@ export const STATION_STATUS_DOT_CLASSES: Record<StationStatus, string> = {
   incomplete: 'bg-status-warn',
   inactive: 'bg-status-bad',
   planned: 'bg-text-secondary',
+  unknown: 'bg-slate-400',
 };
 
 export const VERIFICATION_LEVEL_LABEL: Record<VerificationLevel, string> = {

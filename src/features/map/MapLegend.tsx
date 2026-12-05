@@ -3,6 +3,7 @@ const ITEMS: Array<{ color: string; label: string }> = [
   { color: '#eab308', label: 'Información incompleta' },
   { color: '#dc2626', label: 'Fuera de servicio' },
   { color: '#64748b', label: 'Planificada' },
+  { color: '#94a3b8', label: 'Estado sin confirmar' },
 ];
 
 export default function MapLegend() {

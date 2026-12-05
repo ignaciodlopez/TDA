@@ -75,16 +75,5 @@
     "format": "web",
     "url": "https://datos.gob.ar/",
     "lastCheckedAt": "2026-07-31"
-  },
-  {
-    "id": "openfreemap",
-    "title": "OpenFreeMap",
-    "description": "Proveedor de mapas vectoriales gratuito y sin necesidad de API key, usado como estilo base del mapa interactivo de este sitio, construido sobre datos de OpenStreetMap.",
-    "category": "herramienta",
-    "author": "OpenFreeMap",
-    "date": "2026-07-31",
-    "format": "web",
-    "url": "https://openfreemap.org/",
-    "lastCheckedAt": "2026-07-31"
   }
 ]

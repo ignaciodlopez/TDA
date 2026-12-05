@@ -63,6 +63,8 @@ const STATUS_COLOR_EXPRESSION: ExpressionSpecification = [
   '#dc2626',
   'planned',
   '#64748b',
+  'unknown',
+  '#94a3b8',
   /* default */ '#2563eb',
 ];
 

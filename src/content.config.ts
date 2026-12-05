@@ -7,7 +7,7 @@ const signalSchema = z.object({
   frequencyMhz: z.number().positive().nullable(),
   name: z.string(),
   network: z.enum(['nacional', 'local']),
-  status: z.enum(['active', 'inactive', 'planned']),
+  status: z.enum(['active', 'inactive', 'planned', 'unknown']),
 });
 
 const stationSchema = z.object({
@@ -15,7 +15,7 @@ const stationSchema = z.object({
   slug: z.string(),
   name: z.string(),
   stationType: z.enum(['transmitter', 'repeater']),
-  status: z.enum(['active', 'incomplete', 'inactive', 'planned']),
+  status: z.enum(['active', 'incomplete', 'inactive', 'planned', 'unknown']),
   operator: z.string(),
   isDemoData: z.boolean(),
   location: z.object({

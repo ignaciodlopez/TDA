@@ -95,10 +95,10 @@ export default function StationPanel({
           </span>
           <div>
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${STATION_STATUS_BADGE_CLASSES[station.status]}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap ${STATION_STATUS_BADGE_CLASSES[station.status]}`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full ${STATION_STATUS_DOT_CLASSES[station.status]}`}
+                className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATION_STATUS_DOT_CLASSES[station.status]}`}
               />
               {STATION_STATUS_LABEL[station.status]}
             </span>

@@ -7,6 +7,7 @@ import { getAllStations } from '@/lib/data/stations';
 import { getAllOperators } from '@/lib/data/geo';
 
 const stations = (await getAllStations()).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+const inactiveCount = stations.filter((s) => s.status === 'inactive').length;
 const operatorNames = Object.fromEntries(getAllOperators().map((op) => [op.id, op.name]));
 ---
 
@@ -18,8 +19,9 @@ const operatorNames = Object.fromEntries(getAllOperators().map((op) => [op.id, o
   <Breadcrumbs items={[{ label: 'Estaciones' }]} />
   <div class="container-page pb-16">
     <PageHeader icon="broadcast" title="Estaciones">
-      Listado de las {stations.length} estaciones cargadas hasta el momento. Entrá a la ficha de cada una para
-      ver todos sus datos técnicos, sus señales y su cobertura estimada.
+      Listado de las {stations.length} estaciones cargadas hasta el momento
+      (el estado de cada una está sin confirmar).
+      Entrá a la ficha de cada una para ver todos sus datos técnicos, sus señales y su cobertura estimada.
     </PageHeader>
     {
       stations.length > 0 ? (

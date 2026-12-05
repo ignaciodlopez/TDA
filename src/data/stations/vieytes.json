@@ -3,7 +3,7 @@
   "slug": "vieytes",
   "name": "Vieytes",
   "stationType": "transmitter",
-  "status": "active",
+  "status": "unknown",
   "operator": "arsat",
   "isDemoData": false,
   "location": {
@@ -28,7 +28,7 @@
       "name": "Encuentro",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 22,
@@ -36,7 +36,7 @@
       "name": "Pakapaka",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 22,
@@ -44,7 +44,7 @@
       "name": "Aunar",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 22,
@@ -52,7 +52,7 @@
       "name": "CineAR HD",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 22,
@@ -60,7 +60,7 @@
       "name": "TEC",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 23,
@@ -68,7 +68,7 @@
       "name": "Televisión Pública HD",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 23,
@@ -76,7 +76,7 @@
       "name": "Construir TV",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 24,
@@ -84,7 +84,7 @@
       "name": "DeporTV HD",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 24,
@@ -92,7 +92,7 @@
       "name": "Canal 26",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 24,
@@ -100,7 +100,7 @@
       "name": "France 24 en Español",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 24,
@@ -108,7 +108,7 @@
       "name": "Crónica",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 24,
@@ -116,7 +116,7 @@
       "name": "Argentina 12",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 24,
@@ -124,7 +124,7 @@
       "name": "El Destape HD",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 25,
@@ -132,7 +132,7 @@
       "name": "C5N",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 25,
@@ -140,7 +140,7 @@
       "name": "LN+",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 25,
@@ -148,7 +148,7 @@
       "name": "Telesur",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 25,
@@ -156,7 +156,7 @@
       "name": "RT en Español",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     },
     {
       "physicalChannel": 25,
@@ -164,7 +164,7 @@
       "name": "Canal E",
       "network": "nacional",
       "frequencyMhz": null,
-      "status": "active"
+      "status": "unknown"
     }
   ],
   "coverage": {
@@ -177,6 +177,6 @@
     "sourceUrl": "https://es.wikipedia.org/wiki/Televisi%C3%B3n_digital_terrestre_en_Argentina#Ubicaci%C3%B3n_de_estaciones_transmisoras",
     "lastVerifiedAt": "2026-07-31"
   },
-  "observations": "Estación Digital de Transmisión (EDT) \"Vieytes\", operada por ARSAT. Inicio de transmisiones: 2012-03-29. Transmisor: NEC (1 kW). Señales: se listan los 4 multiplex nacionales (canales 22 a 25) que se transmiten en la red ARSAT; no se cargaron todavía las señales locales propias de esta localidad (ver Fuentes y metodología).",
-  "updatedAt": "2026-07-31"
+  "observations": "Estación Digital de Transmisión (EDT) \"Vieytes\", operada por ARSAT. Inicio de transmisiones: 2012-03-29. Transmisor: NEC (1 kW). Señales: se listan los 4 multiplex nacionales (canales 22 a 25) que se transmiten en la red ARSAT; no se cargaron todavía las señales locales propias de esta localidad (ver Fuentes y metodología). Estado: sin confirmar. No figuraba entre las estaciones fuera de servicio del listado de ARSAT relevado el 13/11/2025, pero no hay una fuente reciente que confirme que esté transmitiendo.",
+  "updatedAt": "2026-12-04"
 }
