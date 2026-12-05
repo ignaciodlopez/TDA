@@ -12,7 +12,7 @@ test.describe('Herramientas', () => {
   test('calcular distancia muestra resultados al elegir localidad y estación', async ({ page }) => {
     await page.goto('/herramientas/calcular-distancia');
     await page.getByLabel('Elegir localidad de origen').selectOption({ label: 'Rosario' });
-    await page.getByLabel('Estación de destino').selectOption({ label: 'Córdoba Centro' });
+    await page.getByLabel('Estación de destino').selectOption({ label: 'Córdoba Capital' });
     await expect(page.getByText('Azimut', { exact: true })).toBeVisible();
     await expect(page.getByText('Distancia lineal', { exact: true })).toBeVisible();
   });

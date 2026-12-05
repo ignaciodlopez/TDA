@@ -28,10 +28,10 @@ test.describe('Navegación y accesibilidad', () => {
   });
 
   test('los breadcrumbs muestran la ruta de navegación', async ({ page }) => {
-    await page.goto('/estaciones/cordoba-centro');
+    await page.goto('/estaciones/cordoba-capital');
     const breadcrumbs = page.getByRole('navigation', { name: 'Ruta de navegación' });
     await expect(breadcrumbs.getByRole('link', { name: 'Inicio' })).toBeVisible();
     await expect(breadcrumbs.getByRole('link', { name: 'Estaciones' })).toBeVisible();
-    await expect(breadcrumbs.getByText('Córdoba Centro')).toBeVisible();
+    await expect(breadcrumbs.getByText('Córdoba Capital')).toBeVisible();
   });
 });

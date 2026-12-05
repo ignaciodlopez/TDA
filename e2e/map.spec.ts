@@ -31,7 +31,7 @@ test.describe('Mapa interactivo', () => {
     await page.goto('/mapa');
     await page.getByRole('button', { name: 'Listado' }).click();
     await expect(page.getByText(/estaciones encontradas/)).toBeVisible();
-    await expect(page.getByRole('link', { name: /Córdoba Centro/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Córdoba Capital/ })).toBeVisible();
   });
 
   test('filtrar por provincia actualiza los resultados y la URL', async ({ page }) => {
@@ -40,8 +40,8 @@ test.describe('Mapa interactivo', () => {
     await ensureFiltersOpen(page);
     await page.getByLabel('Filtrar por provincia').selectOption('Córdoba');
     await expect(page).toHaveURL(/province=C%C3%B3rdoba/);
-    await expect(page.getByRole('link', { name: /Córdoba Centro/ })).toBeVisible();
-    await expect(page.getByRole('link', { name: /Rosario Centro/ })).not.toBeVisible();
+    await expect(page.getByRole('link', { name: /Córdoba Capital/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: /Rosario/ })).not.toBeVisible();
   });
 
   test('restablecer filtros limpia la selección', async ({ page }) => {
@@ -53,11 +53,11 @@ test.describe('Mapa interactivo', () => {
   });
 
   test('abrir una estación por URL (?estacion=) muestra su ficha en el panel', async ({ page }) => {
-    await page.goto('/mapa?estacion=arg-cba-cordoba-centro');
-    await expect(page.getByRole('heading', { name: 'Córdoba Centro' })).toBeVisible();
+    await page.goto('/mapa?estacion=arg-cordoba-capital');
+    await expect(page.getByRole('heading', { name: 'Córdoba Capital' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Ver ficha completa' })).toHaveAttribute(
       'href',
-      '/estaciones/cordoba-centro',
+      '/estaciones/cordoba-capital',
     );
   });
 });
