@@ -8,12 +8,14 @@ y distancia, guías prácticas y un explorador de canales y frecuencias.
 
 ## Estado de los datos
 
-Las 102 estaciones incluidas en `src/data/stations/` son **datos reales** (`isDemoData: false`) de
+Las 103 estaciones incluidas en `src/data/stations/` son **datos reales** (`isDemoData: false`) de
 ubicación y ficha técnica, tomados de una tabla de Wikipedia que cita al portal de datos abiertos de
 ARSAT. No se pudo contrastar esto de primera mano contra ARSAT, TDA o ENACOM (inaccesibles desde el
 entorno donde se construyó esta versión), así que el nivel de verificación es *reportado por la
-comunidad*. Las señales cargadas por estación son solo los 4 multiplex nacionales (canales 22-25);
-los canales locales de cada ciudad todavía no están cargados. Ver el detalle completo, qué falta y
+comunidad* y el estado de cada estación figura como *sin confirmar* (`status: unknown`). Cada
+estación tiene los 4 multiplex nacionales (canales 22-25) y, cuando la fuente lo indica, las señales
+locales operadas por ARSAT; la frecuencia de cada señal es la central del canal físico UHF (ISDB-T).
+Ver el detalle completo, qué incluye y
 cómo mejorar la verificación en [`/fuentes-y-metodologia`](src/pages/fuentes-y-metodologia.astro) y
 en la sección [Cómo cargar datos reales](#cómo-cargar-datos-reales-de-estaciones) más abajo.
 
@@ -172,6 +174,10 @@ No requiere backend, base de datos ni funciones serverless para el MVP actual.
 npm run test        # Vitest: distancia, azimut, filtros, heurística de recepción
 npm run test:e2e     # Playwright: flujos de inicio, mapa, fichas de estación, navegación y herramientas
 ```
+
+> **Windows:** si el directorio de trabajo llega con la letra de unidad en minúscula (`c:\...`, algo
+> común cuando una herramienta o el editor abre la terminal), Vitest puede fallar con `Cannot read
+> properties of undefined (reading 'config')`. Corré `npm test` desde una terminal abierta en `C:\...`.
 
 Los tests e2e compilan el proyecto y levantan `astro preview` automáticamente
 (`playwright.config.ts`); no hace falta tener un servidor corriendo de antemano.

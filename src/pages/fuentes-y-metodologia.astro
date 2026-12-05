@@ -16,11 +16,12 @@ import Alert from '@/components/common/Alert.astro';
 
     <div class="prose-tda mx-auto">
       <Alert variant="demo" title="¿Qué tan confiable es lo que ves acá?">
-        Las 102 estaciones del mapa tienen <strong>ubicación y datos técnicos reales</strong>, pero todavía
-        con verificación <em>reportada por la comunidad</em>: vienen de una fuente pública, sin que
-        hayamos podido contrastarlas todavía de primera mano contra ARSAT, TDA o ENACOM. Además, por ahora
-        solo cargamos los <strong>4 canales nacionales</strong> de cada estación (Encuentro, Pakapaka,
-        TV Pública, DeporTV, etc.); los canales locales propios de cada ciudad todavía no están. Si vas a
+        Las 103 estaciones del mapa tienen <strong>ubicación y datos técnicos reales</strong>, con
+        verificación <em>reportada por la comunidad</em>: vienen de una fuente pública, sin contrastar de
+        primera mano contra ARSAT, TDA o ENACOM. El <strong>estado</strong> de cada estación figura como
+        <em>sin confirmar</em>, porque no hay una fuente reciente que indique si está transmitiendo. Cada
+        estación incluye los <strong>4 canales nacionales</strong> (Encuentro, Pakapaka, TV Pública,
+        DeporTV, etc.) y, cuando la fuente lo indica, las señales locales operadas por ARSAT. Si vas a
         usar estos datos para algo que dependa de precisión — por ejemplo, orientar una antena — leé antes
         los límites de la estimación de cobertura, más abajo.
       </Alert>
@@ -33,13 +34,14 @@ import Alert from '@/components/common/Alert.astro';
         ARSAT, TDA o ENACOM — por eso la marcamos como "reportada por la comunidad" y no como "oficial".
       </p>
       <p>
-        Un caso puntual: la estación <strong>9 de Julio</strong> (Buenos Aires) figura con las mismas
-        coordenadas que <strong>Vedia</strong>, probablemente un error de la fuente original. La dejamos
-        cargada igual, marcada como <em>pendiente de verificación</em> y con una nota que explica la
-        discrepancia, en vez de sacarla o corregirla adivinando.
+        Dos casos puntuales. La estación <strong>9 de Julio</strong> (Buenos Aires) figuraba en la fuente
+        con las mismas coordenadas que <strong>Vedia</strong>, un error de origen: usamos las del centro de
+        la ciudad, que son aproximadas, y la estación está marcada como <em>pendiente de verificación</em>.
+        Para <strong>Mar de Ajó</strong> la fuente no publica coordenadas, así que usamos las del centro de
+        la localidad, también aproximadas y con la misma marca.
       </p>
 
-      <h2>Qué vas a encontrar y qué todavía no</h2>
+      <h2>Qué vas a encontrar</h2>
       <p>Por cada estación real vas a ver:</p>
       <ul>
         <li>Su ubicación exacta, provincia y localidad.</li>
@@ -48,15 +50,17 @@ import Alert from '@/components/common/Alert.astro';
           Los 4 canales <strong>nacionales</strong> que se transmiten en toda la red (Encuentro, Pakapaka,
           Televisión Pública HD, DeporTV HD, entre otros).
         </li>
-      </ul>
-      <p>Todavía no está cargado:</p>
-      <ul>
         <li>
-          Los canales <strong>locales</strong> propios de cada ciudad (con programación local, distintos en
-          cada estación).
+          Las señales <strong>locales operadas por ARSAT</strong> que figuran en la fuente (por ejemplo,
+          Telefe Córdoba, Lapacho TV o TVP Fueguina). Las señales locales de transmisores provinciales o
+          privados no se asignan a estaciones de ARSAT.
         </li>
-        <li>La polarización de la antena, la frecuencia exacta en MHz de cada señal, el departamento y la altura sobre el nivel del mar.</li>
+        <li>
+          La <strong>frecuencia</strong> de cada señal: es la frecuencia central del canal físico UHF
+          (ISDB-T), calculada a partir del número de canal, no una medición.
+        </li>
       </ul>
+      <p>La ficha no incluye la polarización de la antena, el departamento ni la altura sobre el nivel del mar.</p>
 
       <h2>Cómo se calcula el radio de cobertura</h2>
       <p>
@@ -96,7 +100,7 @@ import Alert from '@/components/common/Alert.astro';
             Los datos actuales provienen de la tabla de ubicación de estaciones transmisoras del artículo de
             Wikipedia <a href="https://es.wikipedia.org/wiki/Televisi%C3%B3n_digital_terrestre_en_Argentina#Ubicaci%C3%B3n_de_estaciones_transmisoras" target="_blank" rel="noreferrer">"Televisión digital terrestre en Argentina"</a>,
             que cita como fuente una visualización del portal de datos abiertos de ARSAT (archivada en
-            agosto de 2017, con altas agregadas hasta 2023): 102 estaciones (EDT y UTT) en las 23 provincias
+            agosto de 2017, con altas agregadas hasta 2023): 103 estaciones (EDT y UTT) en las 23 provincias
             y CABA, con coordenadas, altura de mástil, marca y potencia del transmisor, y fecha de inicio de
             transmisiones.
           </p>
